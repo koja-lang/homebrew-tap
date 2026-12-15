@@ -56,8 +56,14 @@ jobs:
       - name: brew style
         run: brew style ${{ steps.formulae.outputs.names }}
 
+      # One command for each formula. In one command, Homebrew plans
+      # every link before it installs anything. A line formula then
+      # sees no other Koja, links itself, and unlinks koja.
       - name: brew install
-        run: brew install ${{ steps.formulae.outputs.names }}
+        run: |
+          for name in ${{ steps.formulae.outputs.names }}; do
+            brew install "$name"
+          done
 
       - name: brew test
         run: brew test ${{ steps.formulae.outputs.names }}

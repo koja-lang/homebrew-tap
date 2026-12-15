@@ -25,7 +25,9 @@ Each minor line from 0.21 has its own formula. A line formula gets patch release
 brew install koja-lang/tap/koja@0.21
 ```
 
-A line formula is keg-only, so Homebrew does not link it into your `PATH`. Add it yourself:
+If no other Koja formula is installed, Homebrew links the line formula and `koja` is on your `PATH`.
+
+If another Koja formula is installed, Homebrew does not link the line formula. Add it to your `PATH` yourself:
 
 ```shell
 export PATH="$(brew --prefix koja@0.21)/bin:$PATH"
