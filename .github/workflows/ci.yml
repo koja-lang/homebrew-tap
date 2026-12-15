@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and generator test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: shellcheck
+        run: shellcheck bin/* test/*.sh
+      - name: Generator smoke test
+        run: test/generate_test.sh
+      - name: Formula syntax
+        run: |
+          for formula in Formula/*.rb; do
+            ruby -c "$formula"
+          done
+
+  # setup-homebrew links this checkout as the koja-lang/tap tap, so the
+  # steps below install the formulae of the commit under test.
+  # ubuntu-24.04-arm is not in the matrix until Homebrew is proven on
+  # that runner.
+  install:
+    name: Install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      - name: List the formulae
+        id: formulae
+        run: |
+          cd "$(brew --repository koja-lang/tap)"
+          names="$(for formula in Formula/*.rb; do echo "koja-lang/tap/$(basename "$formula" .rb)"; done | tr '\n' ' ')"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+      # Formula names only. A tap name would also hold the shell
+      # scripts here to the Homebrew shell style.
+      - name: brew style
+        run: brew style ${{ steps.formulae.outputs.names }}
+
+      - name: brew install
+        run: brew install ${{ steps.formulae.outputs.names }}
+
+      - name: brew test
+        run: brew test ${{ steps.formulae.outputs.names }}
+
+      - name: brew audit
+        run: brew audit --strict --formula ${{ steps.formulae.outputs.names }}
