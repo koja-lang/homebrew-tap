@@ -2,8 +2,8 @@
 class KojaAT021 < Formula
   desc "Statically typed language for readable, reliable services"
   homepage "https://kojalang.org"
-  url "https://github.com/koja-lang/koja/releases/download/v0.21.3/koja-v0.21.3-darwin-arm64.tar.gz"
-  sha256 "b87108e5e1a066ce11984fdaf7dc24c3795559c0034654248390c7a2641b07f5"
+  url "https://github.com/koja-lang/koja/releases/download/v0.21.4/koja-v0.21.4-darwin-arm64.tar.gz"
+  sha256 "3325f1cea30a7fb7d27a3a776861704249cac5042b175a3c0d5705aba01f9a88"
   license "MIT"
 
   keg_only :versioned_formula
@@ -14,12 +14,12 @@ class KojaAT021 < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/koja-lang/koja/releases/download/v0.21.3/koja-v0.21.3-linux-arm64.tar.gz"
-      sha256 "ee891ca7e8086a654be058d1af2dbee5c499571adcc82a1410f81cae6257f24b"
+      url "https://github.com/koja-lang/koja/releases/download/v0.21.4/koja-v0.21.4-linux-arm64.tar.gz"
+      sha256 "282a2fc6c744a7ab56675e9e3228107f3926b56f53c03f02b53ef667f43cca6c"
     end
     on_intel do
-      url "https://github.com/koja-lang/koja/releases/download/v0.21.3/koja-v0.21.3-linux-x86_64.tar.gz"
-      sha256 "72c9940f2cc47b995f19f4a006a98b3816d7ab5624ec3aa75a2794bb23f7292f"
+      url "https://github.com/koja-lang/koja/releases/download/v0.21.4/koja-v0.21.4-linux-x86_64.tar.gz"
+      sha256 "1be8441f13c713be20b9834d320f0c1974686775fa812dbb057dbd985f27908a"
     end
   end
 
